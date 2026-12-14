@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "default_python": null,
+  "profiles": {
+    "trajectory": null
+  },
+  "mineru_home": null,
+  "mineru_kit": null
+}

@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "skills": {
+    "sciverse": "检索文献内容、方法片段与图表依据",
+    "scansci-pdf": "提供 ScanSci Find 检索入口和全文获取，支持单篇、批量、标识符核验和引文",
+    "scansci-sort": "仅用于需要先去重和按来源分流的大型清单，不负责下载",
+    "mineru": "本地 PDF、图像 OCR、Office 结构解析与 Markdown 转换",
+    "easyslides": "学术汇报与答辩演示",
+    "documents:documents": "可编辑文档交付",
+    "spreadsheets:spreadsheets": "可复核数据表及公式",
+    "vasp-dft-workflow": "第一性原理数据与计算路线",
+    "lammps-md-workflow": "经验势、机器学习势与动力学"
+  },
+  "profiles": {
+    "structure": [
+      "ase",
+      "pymatgen.core"
+    ],
+    "statistics": [
+      "numpy",
+      "scipy",
+      "pandas"
+    ],
+    "plot": [
+      "matplotlib"
+    ],
+    "trajectory": [
+      "ovito",
+      "ase",
+      "numpy"
+    ],
+    "bands": [
+      "seekpath",
+      "sumo.electronic_structure.dos",
+      "py4vasp"
+    ],
+    "potential": [
+      "macrodensity"
+    ],
+    "phonons": [
+      "phonopy"
+    ],
+    "interfaces": [
+      "pymatgen.analysis.interfaces.zsl"
+    ]
+  },
+  "methods": {
+    "paper-basic": [
+      [],
+      "直接用 Codex 原生网页搜索公开文献，核对来源并交付可重复的检索式。无需外部技能或额外 API。"
+    ],
+    "paper-discover": [
+      [
+        "scansci-pdf",
+        "paper-basic"
+      ],
+      "常规搜索直接用 paper-basic。多源调研可用 ScanSci Find 规划，仅调用已确认开放的来源。缺项、超时或限流时立即回到 paper-basic，保留各来源状态。"
+    ],
+    "paper-search": [
+      [
+        "sciverse"
+      ],
+      "记录原文位置、材料体系、物理量和适用条件"
+    ],
+    "paper-access": [
+      [
+        "scansci-pdf"
+      ],
+      "优先复用原件，按授权获取单篇全文、核实来源和文件状态"
+    ],
+    "paper-batch": [
+      [
+        "scansci-pdf"
+      ],
+      "已有文献列表批量获取全文，检查队列与逐篇结果，不默认先分流"
+    ],
+    "paper-read": [
+      [
+        "mineru"
+      ],
+      "保留原件、页码、图表和公式，标明 OCR 不确定项"
+    ],
+    "reproduce": [
+      [
+        "paper-read",
+        "structure",
+        "statistics"
+      ],
+      "原文参数与自行选择分栏，先复现基准量，再查方法差异及缺失输入"
+    ],
+    "geometry": [
+      [
+        "structure"
+      ],
+      "核对元素顺序、坐标系、晶胞、单位、周期和固定标记"
+    ],
+    "interface": [
+      [
+        "geometry",
+        "interfaces"
+      ],
+      "候选与失配预算分开记录，核对变换矩阵与原子数量"
+    ],
+    "convergence": [
+      [
+        "statistics",
+        "plot"
+      ],
+      "同一计算设置下扫描一个变量，以目标物理量变化和成本选取范围"
+    ],
+    "electronic-analysis": [
+      [
+        "bands",
+        "plot"
+      ],
+      "核对同源费米能、投影、能量零点与带路径，按可用文件格式选择入口"
+    ],
+    "potential-profile": [
+      [
+        "potential",
+        "plot"
+      ],
+      "记录势分量、法向、参考平台、斜率和窗口敏感性"
+    ],
+    "vibration": [
+      [
+        "phonons",
+        "plot"
+      ],
+      "核对位移映射、力单位、声学支及超胞敏感性"
+    ],
+    "trajectory-analysis": [
+      [
+        "trajectory",
+        "statistics",
+        "plot"
+      ],
+      "核对时间步、原子映射、周期跨越、稳态区间和重复样本"
+    ],
+    "model-benchmark": [
+      [
+        "lammps-md-workflow",
+        "statistics"
+      ],
+      "对齐构型，区分绝对能量与同组相对能量，调用已有误差评价器"
+    ],
+    "uncertainty": [
+      [
+        "statistics",
+        "plot"
+      ],
+      "先区分独立重复和相关帧，再报告分块统计、误差范围及样本局限"
+    ],
+    "figure": [
+      [
+        "plot"
+      ],
+      "记录数据来源、轴单位、图例和生成脚本"
+    ],
+    "table": [
+      [
+        "spreadsheets:spreadsheets"
+      ],
+      "保留原始值、公式与可追溯来源"
+    ],
+    "report": [
+      [
+        "documents:documents"
+      ],
+      "按原始证据、结论、限制组织可编辑报告"
+    ],
+    "talk": [
+      [
+        "easyslides"
+      ],
+      "先明确汇报对象，引用已核验图表"
+    ],
+    "paper-triage": [
+      [
+        "scansci-sort"
+      ],
+      "仅为需要预处理的大型列表去重、分流，实际获取另用 paper-batch"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "材料模拟工作流"
+  short_description: "统一规划材料模拟任务，衔接第一性原理、势函数评价与分子动力学"
+  default_prompt: "使用 $materials-workflow 从研究问题出发，检查可用证据并选择合适的计算路线。"

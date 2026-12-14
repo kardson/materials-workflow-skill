@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "providers": {
+    "vasp": {
+      "skill": "vasp-dft-workflow",
+      "catalog": "vasp",
+      "role": "DFT"
+    },
+    "md": {
+      "skill": "lammps-md-workflow",
+      "catalog": "md",
+      "role": "MD"
+    },
+    "progress": {
+      "skill": "vasp-progress-check"
+    },
+    "inputs": {
+      "skill": "vasp-input-prepare"
+    }
+  },
+  "routes": {
+    "electronic": {
+      "steps": [
+        [
+          "vasp",
+          "确认结构、方法和电子性质的直接证据"
+        ]
+      ]
+    },
+    "aimd": {
+      "steps": [
+        [
+          "vasp",
+          "按第一性原理路线核对轨迹、能量和原子力的来源与适用范围"
+        ]
+      ]
+    },
+    "progress": {
+      "steps": [
+        [
+          "progress",
+          "按项目约束读取指定任务的状态"
+        ]
+      ]
+    },
+    "inputs": {
+      "steps": [
+        [
+          "vasp",
+          "确认批准的输入规格"
+        ],
+        [
+          "inputs",
+          "按本地适配准备并检查输入"
+        ]
+      ]
+    },
+    "potential": {
+      "steps": [
+        [
+          "md",
+          "核对模型身份、适用域、目标引擎及已有参考数据"
+        ]
+      ]
+    },
+    "dynamics": {
+      "steps": [
+        [
+          "md",
+          "核对势函数、边界和阶段设置，区分准备、运行证据与轨迹分析"
+        ]
+      ]
+    },
+    "compare": {
+      "handoff": "DFT",
+      "steps": [
+        [
+          "vasp",
+          "核实参考标签、构型身份及可比性，缺口单列"
+        ],
+        [
+          "md",
+          "按同构型核对预测值和覆盖率，给出误差及适用边界"
+        ]
+      ]
+    },
+    "review": {
+      "handoff": "MD",
+      "steps": [
+        [
+          "md",
+          "提出帧号、构型和复核理由，保留原标签与约束"
+        ],
+        [
+          "vasp",
+          "查找同源参考或记录复核需求，未获授权不新增计算"
+        ]
+      ]
+    },
+    "growth": {
+      "handoff": "DFT",
+      "steps": [
+        [
+          "vasp",
+          "界定界面、吸附与势垒参考的适用范围"
+        ],
+        [
+          "md",
+          "评价势函数及界面环境覆盖，核查生长模型前提"
+        ],
+        [
+          "vasp",
+          "按明确的问题复核候选构型，缺参考时记录缺口"
+        ]
+      ]
+    }
+  }
+}
