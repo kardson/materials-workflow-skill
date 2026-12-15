@@ -1,0 +1,58 @@
+{
+  "route": "electronic",
+  "target": "Synthetic screening by energy difference",
+  "minimum": "P1",
+  "metric_unit": "meV/cell",
+  "tolerance": 5,
+  "basis": "Artificial decision and cost exercise only",
+  "ranking": true,
+  "cost_unit": "core-hour",
+  "budget": 80,
+  "options": [
+    {
+      "name": "cheap",
+      "level": "P1",
+      "metric_unit": "meV/cell",
+      "cost_unit": "core-hour",
+      "cases": 8,
+      "cost_per_case": 1,
+      "overhead": 8,
+      "error_bound": 20,
+      "gap": 18,
+      "comparable": true,
+      "branch_stable": true,
+      "validated": true,
+      "evidence": "synthetic paired differences and batch cost fixture A"
+    },
+    {
+      "name": "screen",
+      "level": "P1",
+      "metric_unit": "meV/cell",
+      "cost_unit": "core-hour",
+      "cases": 8,
+      "cost_per_case": 2,
+      "overhead": 8,
+      "error_bound": 4,
+      "gap": 18,
+      "comparable": true,
+      "branch_stable": true,
+      "validated": true,
+      "evidence": "synthetic paired differences and batch cost fixture A"
+    },
+    {
+      "name": "dense",
+      "level": "P3",
+      "metric_unit": "meV/cell",
+      "cost_unit": "core-hour",
+      "cases": 8,
+      "cost_per_case": 7,
+      "overhead": 2,
+      "error_bound": 1,
+      "gap": 18,
+      "comparable": true,
+      "branch_stable": true,
+      "validated": true,
+      "evidence": "synthetic reference fixture B"
+    }
+  ]
+}

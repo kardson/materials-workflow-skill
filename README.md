@@ -26,3 +26,7 @@ python -m unittest discover -s tests -v
 ~~~
 
 [路线表](references/routes.json)和[方法表](references/resources.json)可分别扩展。个人环境配置只存放在本机，示例见[空模板](references/environment.example.json)。不要提交本机配置、工作区绑定、论文、模型或计算记录。
+
+## 精度与成本规划
+
+新计算先比较可接受误差、已有证据和整批资源开销。参见[选择与停止条件](references/precision.md)。保留已批准的科学合同和执行权限。

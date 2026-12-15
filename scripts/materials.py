@@ -121,7 +121,10 @@ def main():
     parser.add_argument('--payload',type=Path)
     parser.add_argument('--need', action='append', default=[])
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--precision', type=Path, help='compare local precision evidence during planning')
     args=parser.parse_args()
+    if args.precision and args.action != 'plan':
+        parser.error('--precision requires plan')
     if (args.need or args.check) and args.action not in ('resources','plan'):
         parser.error('select resources or plan for --need/--check')
     if args.check and not args.need:
@@ -138,6 +141,17 @@ def main():
         out=catalog(data)
     elif args.action=='plan':
         out=plan(data,args.route,args.workspace)
+        from precision import ROUTES, read_plan
+        if args.precision:
+            out['precision']=read_plan(args.precision,args.route)
+        elif args.route in ROUTES:
+            out['precision_review'] = {
+                'domain': ROUTES[args.route],
+                'guide': 'references/precision.md',
+                'compare': ['objective and decision tolerance', 'verified baseline and alternatives',
+                            'branch and ranking risks', 'whole-batch cost', 'refine or stop'],
+                'recommendation': None,
+            }
         if args.need:
             out['resources']=resources
     else:
@@ -157,5 +171,5 @@ if __name__=='__main__':
     sys.dont_write_bytecode=True
     try:
         main()
-    except (ValueError,KeyError,OSError,TypeError,AttributeError) as exc:
+    except (ValueError,KeyError,OSError,TypeError,AttributeError,OverflowError) as exc:
         sys.exit('materials-workflow: '+str(exc))

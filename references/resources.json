@@ -101,6 +101,10 @@
       ],
       "候选与失配预算分开记录，核对变换矩阵与原子数量"
     ],
+    "precision": [
+      [],
+      "按目标误差、分支、全批成本和停止条件比较方案。参见 references/precision.md。"
+    ],
     "convergence": [
       [
         "statistics",
